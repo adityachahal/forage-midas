@@ -1,46 +1,43 @@
 package com.jpmc.midascore.entity;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 
 @Entity
 public class UserRecord {
 
     @Id
-    @GeneratedValue()
-    private long id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-    @Column(nullable = false)
-    private String name;
+    private String username;
+    private double balance;
 
-    @Column(nullable = false)
-    private float balance;
-
-    protected UserRecord() {
+    // ✅ REQUIRED: no-args constructor (for JPA)
+    public UserRecord() {
     }
 
-    public UserRecord(String name, float balance) {
-        this.name = name;
+    // ✅ REQUIRED: constructor used by tests
+    public UserRecord(String username, float balance) {
+        this.username = username;
         this.balance = balance;
-    }
-
-    @Override
-    public String toString() {
-        return String.format("User[id=%d, name='%s', balance='%f'", id, name, balance);
     }
 
     public Long getId() {
         return id;
     }
 
-    public String getName() {
-        return name;
+    public String getUsername() {
+        return username;
     }
 
-    public float getBalance() {
+    public double getBalance() {
         return balance;
     }
 
-    public void setBalance(float balance) {
+    public void setBalance(double balance) {
         this.balance = balance;
     }
 }
